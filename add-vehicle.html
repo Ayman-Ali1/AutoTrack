@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Language" content="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Add a new vehicle to AutoTrack's records. Enter the vehicle owner's name, address, date of birth, license number, vehicle registration, make, model, and color.">
+    <meta name="author" content="Ayman Ali">
+    <title>Add a Vehicle | AutoTrack</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="icon" href="/images/AutoTrack-logo.ico">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js-scripts/supabase.js" defer></script>
+    <script src="js-scripts/addVehicle.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="web-title-header">
+            <h1>AutoTrack</h1>
+        </div>
+        <div class="web-header-nav">
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">People search</a></li>
+                    <li><a href="vehicle-search.html">Vehicle search</a></li>
+                    <li><a href="add-vehicle.html">Add a vehicle</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="reset-btn">
+            <button id="table-reset-button" aria-label="Reset database">Reset</button>
+        </div>
+    </header>
+
+    <h1>Add a Vehicle</h1>
+
+    <main id="container">
+        <aside class="sidebar">
+            <img src="images/Hellcat-Charger-SRT.jpg" alt="Image of a Dodge Charger SRT Hellcat" class="sidebar-image">
+        </aside>
+
+        <div class="main-body">
+            <div class="search-people-form">
+                <form>
+                    <h2 id="add-vehicle-form-title">Search for owner</h2>
+                    <div class="form-box-add-vehicle form-grid">
+
+                        <div id="form-box-add-vehicle-owner">
+                            <label for="owner" class="add-vehicle-form-label">Name<br></label>
+                            <input type="text" class="search-bar-class" id="owner" name="name"
+                                placeholder="Rachel Smith" required maxlength="50"
+                                autocomplete="name" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-name" class="hidden">
+                            <label for="name" class="add-vehicle-form-label">Name<br></label>
+                            <input type="text" class="search-bar-class" id="name" name="name"
+                                placeholder="Rachel Smith" required maxlength="50"
+                                autocomplete="name" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-address" class="hidden">
+                            <label for="address" class="add-vehicle-form-label">Address<br></label>
+                            <input type="text" class="search-bar-class" id="address" name="address" required
+                                maxlength="50" placeholder="Wollaton" autocomplete="address" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-dob" class="hidden">
+                            <label for="dob" class="add-vehicle-form-label">Date Of
+                                Birth<br></label>
+                            <input type="date" class="search-bar-class" id="dob" name="dob" required maxlength="50" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-license" class="hidden">
+                            <label for="license" class="add-vehicle-form-label">License Number<br></label>
+                            <input type="text" class="search-bar-class" id="license" name="licenseNumber"
+                                required maxlength="50" placeholder="SG345PQ" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-expire" class="hidden">
+                            <label for="expire" class="add-vehicle-form-label">Expiry
+                                Date<br></label>
+                            <input type="date" class="search-bar-class" id="expire" name="expiryDate" required
+                                maxlength="50" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-rego">
+                            <label for="rego" class="add-vehicle-form-label">Vehicle Registration<br></label>
+                            <input type="text" class="search-bar-class" id="rego" name="vehicleRegistration" required
+                                maxlength="50" placeholder="AY03VKT" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-make">
+                            <label for="make" class="add-vehicle-form-label">Make<br></label>
+                            <input type="text" class="search-bar-class" id="make" name="make" required maxlength="50"
+                                placeholder="Dodge Charger" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-model">
+                            <label for="model" class="add-vehicle-form-label">Model<br></label>
+                            <input type="text" class="search-bar-class" id="model" name="model" required maxlength="50"
+                                placeholder="SRT HELLCAT REDEYE" />
+                        </div>
+
+                        <div id="form-box-add-vehicle-colour">
+                            <label for="colour" class="add-vehicle-form-label">Colour<br></label>
+                            <input type="text" class="search-bar-class" id="colour" name="colour" required
+                                maxlength="50" placeholder="Purple" />
+                        </div>
+
+                    </div>
+
+                    <button type="button" id="check-owner-btn" aria-label="Check if owner exist in database"
+                        disabled>Check owner</button>
+
+                    <button class="checkOwner-button hidden" type="button" id="new-owner-btn"
+                        aria-label="Form for new owner">New owner</button>
+
+                    <button class="hidden" type="button" id="add-owner-btn" aria-label="Add owner to database">Add
+                        owner</button>
+
+                    <button class="hidden" type="button" id="add-vehicle-btn" aria-label="Add vehicle to database">Add
+                        vehicle</button>
+
+                    <small id="message-owner" aria-live="polite"></small>
+                    <small id="message-vehicle" aria-live="polite"></small>
+
+                    <div id="owner-results"></div>
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="main-footer">
+
+            <div class="first-footer-box">
+                <h3>AutoTrack</h3>
+                <div class="first-footer-box-AutoTrack-description">
+                    <span>AutoTrack is the agency that is responsible for comprehensive database management for driving
+                        license information, vehicle registrations and monitoring.</span>
+                </div>
+                <div class="first-footer-box-copyRight">
+                    <span>This website is purely powered using HTML, CSS, JavaScript and SQL .
+                        <br>&copy; Copyright 2026 by Ayman A. All Rights Reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

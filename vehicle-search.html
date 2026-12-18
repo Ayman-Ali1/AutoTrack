@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Language" content="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Find vehicle information quickly and easily with AutoTrack's Vehicle search. Search by registration number to access detailed vehicle data including make, model, and color.">
+    <meta name="author" content="Ayman Ali">
+    <title>Vehicle Search | AutoTrack</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="icon" href="/images/AutoTrack-logo.ico">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js-scripts/supabase.js" defer></script>
+    <script src="js-scripts/vehicle.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="web-title-header">
+            <h1>AutoTrack</h1>
+        </div>
+        <div class="web-header-nav">
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">People search</a></li>
+                    <li><a href="vehicle-search.html">Vehicle search</a></li>
+                    <li><a href="add-vehicle.html">Add a vehicle</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="reset-btn">
+            <button id="table-reset-button" aria-label="Reset database">Reset</button>
+        </div>
+    </header>
+
+    <h1>Vehicle Search</h1>
+
+    <main id="container">
+        <aside class="sidebar">
+            <img src="images/Hellcat-Charger-SRT.jpg" alt="Image of a Dodge Charger SRT Hellcat"
+                class="sidebar-image">
+        </aside>
+
+        <div class="main-body">
+
+            <div class="search-people-form">
+
+                <form class="vehicle-form">
+                    
+                    <h2>Search Vehicle Registration</h2>
+                    <label for="rego">Registration number</label>
+                    <input type="text" class="search-bar-class" id="rego" name="search_option" required
+                        maxlength="50" />
+
+                    <button type="button" id="submit" aria-label="Submit form">Submit</button>
+
+                    <div>
+                        <p id="message" aria-live="polite"></p>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="title-for-table-result hidden" id="vehicle-result-title">
+                <span>
+                    <h2>Results</h2>
+                </span>
+            </div>
+
+            <div class="table-to-display hidden" id="vehicle-result-table">
+                <div class="table">
+                    <div class="table-titles">
+                        <div>Name</div>
+                        <div>Licence Number</div>
+                        <div>VehicleID</div>
+                        <div>Make</div>
+                        <div>Model</div>
+                        <div>Colour</div>
+                    </div>
+                    <div id="results"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="main-footer">
+
+            <div class="first-footer-box">
+                <h3>AutoTrack</h3>
+                <div class="first-footer-box-AutoTrack-description">
+                    <span>AutoTrack is the agency that is responsible for comprehensive database management for driving
+                        license information, vehicle registrations and monitoring.</span>
+                </div>
+                <div class="first-footer-box-copyRight">
+                    <span>This website is purely powered using HTML, CSS, JavaScript and SQL . 
+                        <br>&copy; Copyright 2026 by Ayman A. All Rights Reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

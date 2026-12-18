@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Language" content="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Quickly find people information with AutoTrack's People Search. Search by name or license number to access detailed personal data including address, date of birth, and license expiry date.">
+    <meta name="author" content="Ayman Ali">
+    <title>People Search | AutoTrack</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="icon" href="/images/AutoTrack-logo.ico">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js-scripts/supabase.js" defer></script>
+    <script src="js-scripts/people.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="web-title-header">
+            <h1>AutoTrack</h1>
+        </div>
+        <div class="web-header-nav">
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">People search</a></li>
+                    <li><a href="vehicle-search.html">Vehicle search</a></li>
+                    <li><a href="add-vehicle.html">Add a vehicle</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="reset-btn">
+            <button id="table-reset-button" aria-label="Reset database">Reset</button>
+        </div>
+    </header>
+
+    <h1>People Search</h1>
+
+    <main id="container">
+
+        <aside class="sidebar">
+            <img src="images/Hellcat-Charger-SRT.jpg" alt="Image of a Dodge Charger SRT Hellcat"
+                class="sidebar-image">
+        </aside>
+
+        <section class="main-body">
+            <div class="search-people-form">
+                <form>
+                    <h2>Search By</h2>
+                    <div class="search-people-form-items">
+
+                        <label for="name">Name</label>
+                        <input type="text" class="search-bar-class" id="name" name="name" maxlength="50" /> <br>
+
+                        <label for="license">License Number</label>
+                        <input type="text" class="search-bar-class" id="license" name="license" maxlength="50" /> <br>
+
+                    </div>
+                    <button type="button" id="submit" aria-label="Submit form">Submit</button>
+                    <div>
+                        <div id="message" aria-live="polite"></div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="title-for-table-result hidden" id="people-result-title">
+                <span>
+                    <h2>Results</h2>
+                </span>
+            </div>
+
+            <div class="table-to-display hidden" id="people-result-table">
+                <div class="table">
+                    <div class="table-titles">
+                        <div>PersonID</div>
+                        <div>Name</div>
+                        <div>Address</div>
+                        <div>DOB</div>
+                        <div>License Number</div>
+                        <div>ExpiryDate</div>
+                    </div>
+                    <div id="results" class="result-container">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+
+        <div class="main-footer">
+
+            <div class="first-footer-box">
+                <h3>AutoTrack</h3>
+                <div class="first-footer-box-AutoTrack-description">
+                    <span>AutoTrack is the agency that is responsible for comprehensive database management for driving
+                        license information, vehicle registrations and monitoring.</span>
+                </div>
+                <div class="first-footer-box-copyRight">
+                    <span>This website is purely powered using HTML, CSS, JavaScript and SQL . 
+                        <br>&copy; Copyright 2026 by Ayman A. All Rights Reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
